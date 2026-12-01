@@ -1,24 +1,13 @@
----
-name: Liang's Hyphenation Oracle (LHO)
-lang: en-us
-date: 2026-09-01
-build_sha256: 27a2cc84b64225993dee90370c694b310eed047a10f62a0460fd7e08ee8432bb
+----------------------------------------------------------------------------------------------------
+Liang's Hyphenation Oracle (LHO)
 
-creator: Hung-Yuan Tu (hytu)
-license: CC-BY-4.0
-license_url: https://creativecommons.org/licenses/by/4.0/
-
-source: https://github.com/hytu-dev/goldilocks
-inputs: ext/en-us/{cases, rules, words}
-
-engine: LuaTeX 1.24.0
-lmin: 2
-rmin: 3
-
-cases_sha256: 5e785c27e151f878c312991d937b5582615b77737ab30bac413d5967d6aa21da
-rules_sha256: 0f57318b878b132547ae92db39a6e1d1cf2a05d9008874955d6ecb910007a463
-words_sha256: 1c16429f8f9d44abd1b87496c70e7e13c3c4d7bcd82ce91b0ef0194995f4d561
----
+rights: Copyright (c) 2026 Hung-Yuan Tu (hytu); CC-BY-4.0 (creativecommons.org/licenses/by/4.0/)
+notice: Derived from hyph-utf8 and Moby Word II; see ext/en-us/NOTICE in the repository.
+locale: en-us (English, American spelling)
+source: github.com/hungyuantu/goldilocks
+engine: TeX 3.141592653 (TeX Live 2026)
+sha256: 27a2cc84b64225993dee90370c694b310eed047a10f62a0460fd7e08ee8432bb
+----------------------------------------------------------------------------------------------------
 a
 aa
 aaa

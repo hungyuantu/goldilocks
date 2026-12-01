@@ -1,0 +1,27 @@
+% run from the repository root as tex -ini ref/en-us/lho/dumpword.tex, or through oraclegen.ts
+
+% initex has no plain.tex, so braces and # get their catcodes here
+\catcode123=1 \catcode125=2 \catcode35=6
+\patterns {\input ext/en-us/rules }
+\hyphenation {\input ext/en-us/cases }
+% the minimums plain.tex sets for english, since initex starts both at 0
+\lefthyphenmin=2 \righthyphenmin=3
+% cmr10 would hide a hyphen inside its ff ligature, and initex's hyphenchar is char 0
+\font \f=cmtt10 \hyphenchar \f=45 \f
+
+\def \dumpword #1{\setbox0 \vbox{ \f
+  \hsize=10000pt    % keeps the word on the first line
+  \pretolerance=-1  % skips the first pass, which never hyphenates
+  \hbadness=0       % reports every line, and with it the hyphens tex found
+  \noindent         % opens the summary with the font, not an indent box
+  \hskip0pt \relax  % tex hyphenates only after glue, and \relax closes its spec
+  #1}}
+
+% each word arrives without the space a line end would add
+\endlinechar=-1
+\openin1=ext/en-us/words
+% \expandafter retires the \fi before the next call, so the recursion never piles up
+\def \next {\read1 to \word \ifeof1 \else \dumpword \word \expandafter \next \fi}
+\next
+
+\end
