@@ -3,11 +3,10 @@ import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 
 const OUT_DIR = "ref/en-us/lho";
-
 process.chdir(`${import.meta.dirname}/../../..`);
 
 const dump = execute();
-// tex summarizes each underfull line as " \f aa-hed", where the leading space is the \hskip0pt
+// TeX logs each word as " \f aa-hed", where the space is \hskip0pt and \f comes from \noindent.
 const data = dump.matchAll(/^ *\\f (.*)$/gm).reduce((text, match) => `${text}${match[1]}\n`, "");
 const hash = crypto.hash("sha256", data);
 
@@ -25,14 +24,14 @@ function execute(): string {
       `-output-directory=${OUT_DIR}`,
       `${OUT_DIR}/dumpword.tex`,
     ],
-    // a word's summary must stay on one log line for the regex to see it whole
+    // A word's summary must stay on one log line for the regex to see it whole.
     { env: { ...process.env, max_print_line: "100000" }, stdio: "ignore" },
   );
-  return fs.readFileSync(`${OUT_DIR}/dumpword.log`, "latin1");
+  return fs.readFileSync(`${OUT_DIR}/dumpword.log`, "utf8");
 }
 
 function preface(dump: string, hash: string): string {
-  // biome-ignore lint/style/noNonNullAssertion: every tex log opens with this banner
+  // biome-ignore lint/style/noNonNullAssertion: Every TeX log opens with this banner.
   const engine = dump.match(/^This is TeX, Version (\S+ \([^)]+\))/)![1];
   return `
     ${"-".repeat(100)}

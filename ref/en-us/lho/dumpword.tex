@@ -1,26 +1,28 @@
-% run from the repository root as tex -ini ref/en-us/lho/dumpword.tex, or through oraclegen.ts
+% Only oraclegen.ts runs this, from the repository root, so every path here is relative to it.
+% Each word sits alone on an underfull line, and TeX logs that line with the hyphens it found.
 
-% initex has no plain.tex, so braces and # get their catcodes here
+% Initex has no plain.tex, so braces and # get their catcodes here.
 \catcode123=1 \catcode125=2 \catcode35=6
 \patterns {\input ext/en-us/rules }
 \hyphenation {\input ext/en-us/cases }
-% the minimums plain.tex sets for english, since initex starts both at 0
+% These are the minimums plain.tex sets for English, since initex starts both at 0.
 \lefthyphenmin=2 \righthyphenmin=3
-% cmr10 would hide a hyphen inside its ff ligature, and initex's hyphenchar is char 0
+% The ff ligature in cmr10 would hide a hyphen, and initex would use char 0 as the hyphen.
 \font \f=cmtt10 \hyphenchar \f=45 \f
 
 \def \dumpword #1{\setbox0 \vbox{ \f
-  \hsize=10000pt    % keeps the word on the first line
-  \pretolerance=-1  % skips the first pass, which never hyphenates
-  \hbadness=0       % reports every line, and with it the hyphens tex found
-  \noindent         % opens the summary with the font, not an indent box
-  \hskip0pt \relax  % tex hyphenates only after glue, and \relax closes its spec
+  \hsize=10000pt    % Keeps the whole word on one line.
+  \pretolerance=-1  % Skips the first pass, which never hyphenates.
+  \parfillskip=0pt  % Leaves the line no stretch, so it is always underfull.
+  \hbadness=0       % Reports that underfull line, and with it the hyphens TeX found.
+  \noindent         % Drops the indent box, so the summary opens with \f as oraclegen.ts expects.
+  \hskip0pt \relax  % TeX hyphenates only after glue; \relax stops "plus..." reading as stretch.
   #1}}
 
-% each word arrives without the space a line end would add
+% Each word arrives without the space a line end would add.
 \endlinechar=-1
 \openin1=ext/en-us/words
-% \expandafter retires the \fi before the next call, so the recursion never piles up
+% \expandafter retires the \fi before the next call, so the recursion never piles up.
 \def \next {\read1 to \word \ifeof1 \else \dumpword \word \expandafter \next \fi}
 \next
 
