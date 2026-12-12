@@ -2,15 +2,16 @@ import * as child_process from "node:child_process";
 import * as crypto from "node:crypto";
 import * as fs from "node:fs";
 
-const OUT_DIR = "ref/en-us/lho";
-process.chdir(`${import.meta.dirname}/../../..`);
+const DIR = import.meta.dirname;
+// TeX resolves the ext/en-us paths in showword.tex against the repository root.
+process.chdir(`${DIR}/../../..`);
 
 const dump = execute();
 // TeX logs each word as " \f aa-hed", where the space is \hskip0pt and \f comes from \noindent.
-const data = dump.matchAll(/^ *\\f (.*)$/gm).reduce((text, match) => `${text}${match[1]}\n`, "");
-const hash = crypto.hash("sha256", data);
+const body = dump.matchAll(/^ *\\f (.*)$/gm).reduce((text, match) => `${text}${match[1]}\n`, "");
+const hash = crypto.hash("sha256", body);
 
-fs.writeFileSync(`${OUT_DIR}/LHO-${hash.slice(0, 8)}`, preface(dump, hash) + data);
+fs.writeFileSync(`${DIR}/LHO-${hash.slice(0, 8)}`, preface(dump, hash) + body);
 
 // helpers -----------------------------------------------------------------------------------------
 
@@ -21,13 +22,13 @@ function execute(): string {
       "-ini",
       "-interaction=batchmode",
       "-halt-on-error",
-      `-output-directory=${OUT_DIR}`,
-      `${OUT_DIR}/dumpword.tex`,
+      `-output-directory=${DIR}`,
+      `${DIR}/showword.tex`,
     ],
     // A word's summary must stay on one log line for the regex to see it whole.
     { env: { ...process.env, max_print_line: "100000" }, stdio: "ignore" },
   );
-  return fs.readFileSync(`${OUT_DIR}/dumpword.log`, "utf8");
+  return fs.readFileSync(`${DIR}/showword.log`, "utf8");
 }
 
 function preface(dump: string, hash: string): string {
