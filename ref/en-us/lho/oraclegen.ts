@@ -35,7 +35,6 @@ function preface(dump: string, hash: string): string {
   // biome-ignore lint/style/noNonNullAssertion: Every TeX log opens with this banner.
   const engine = dump.match(/^This is TeX, Version (\S+ \([^)]+\))/)![1];
   return `
-    ${"-".repeat(100)}
     Liang's Hyphenation Oracle (LHO)
 
     rights: Copyright (c) 2026 Hung-Yuan Tu (hytu); CC-BY-4.0 (creativecommons.org/licenses/by/4.0/)
